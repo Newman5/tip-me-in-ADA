@@ -18,9 +18,20 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <h2>Tip My Work</h2>
 
 <input id="recipient" placeholder="Recipient testnet address">
-<button id="tip">Tip 5 ADA</button>
+<div>
+  <label for="amount">Tip amount:</label>
+  <select id="amount">
+    <option value="1">1 ADA</option>
+    <option value="5" selected>5 ADA</option>
+    <option value="10">10 ADA</option>
+    <option value="25">25 ADA</option>
+  </select>
+
+  <button id="tip">Send Tip</button>
+</div>
 
     <pre id="status">Wallet not connected</pre>
+    <div id="receipt"></div>
   </main>
 `;
 
@@ -62,6 +73,12 @@ document.querySelector('#tip')!.addEventListener('click', async () => {
     const recipient = document.querySelector<HTMLInputElement>(
       '#recipient'
     )!.value.trim();
+    const amount = document.querySelector<HTMLSelectElement>(
+      '#amount'
+    )!.value;
+    
+
+    const lovelace = BigInt(amount) * 1_000_000n;
 
     const builder = new TxBuilder({
       network: 'preprod',
@@ -71,18 +88,31 @@ document.querySelector('#tip')!.addEventListener('click', async () => {
     const built = await builder.build(
       output({
         address: recipient,
-        value: { lovelace: 5_000_000n },
+        value: { lovelace },
       }),
       { payer: wallet }
     );
 
-status.textContent = 'Waiting for wallet signature...';
+    status.textContent = 'Waiting for wallet signature...';
 
-const signed = await wallet.signTx(built.tx);
-const txHash = await wallet.submitTx(signed);
+    const signed = await wallet.signTx(built.tx);
+    const txHash = await wallet.submitTx(signed);
 
-console.log('Transaction hash:', txHash);
-status.textContent = `Transaction submitted!\n${txHash}`;
+    console.log('Transaction hash:', txHash);
+    status.textContent = `Transaction submitted!\n${txHash}`;
+
+    const receipt = document.querySelector<HTMLDivElement>(
+      '#receipt'
+    )!;
+
+    const link = document.createElement('a');
+
+    link.href = `https://preprod.cardanoscan.io/transaction/${txHash}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View transaction on Cardanoscan';
+
+    receipt.replaceChildren(link);
   } catch (error) {
     console.error(error);
     status.textContent = String(error);
