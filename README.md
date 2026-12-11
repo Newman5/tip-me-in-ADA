@@ -54,8 +54,8 @@ This project is being developed as part of the Cardano DevX Hackathon.
 - [x] Install ContractsLibrary
 - [x] Connect a Cardano browser wallet
 - [x] Build an unsigned tipping transaction
-- [ ] Submit and verify a tipping transaction on Preprod
-- [ ] Create a reusable tipping component
+- [x] Submit and verify a tipping transaction on Preprod
+- [x] Create a reusable tipping component
 - [ ] Implement linear vesting sponsorship
 - [ ] Test and document sponsorship functionality
 - [ ] Publish a working demonstration
@@ -86,3 +86,4 @@ See [Toolchain Documentation](docs/toolchain.md) for the original Cardano Init d
 We're documenting our experience building with the Cardano development ecosystem, including what works, what doesn't, and what we learn along the way.
 
 - [2026-12-10 — Getting started](devlog/2026-12-10.md)
+- [2026-12-11 — Tip My Work](devlog/2026-12-11.md)
