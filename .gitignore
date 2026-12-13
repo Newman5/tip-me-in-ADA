@@ -31,3 +31,6 @@ Thumbs.db
 /devnet/.yaci-devnet.log
 /devnet/logs/
 /devnet/yaci-cli.history
+
+#wallet
+.preprod-wallet.json
