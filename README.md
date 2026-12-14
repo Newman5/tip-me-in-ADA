@@ -1,3 +1,4 @@
+> Reviewers: please don't consider this project for rewards.  Thanks for an incredible event!
 # Tip Me in ADA
 
 **Support independent creators through direct payments and time-based sponsorships on Cardano.**
